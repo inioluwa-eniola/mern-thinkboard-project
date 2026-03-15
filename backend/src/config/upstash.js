@@ -1,0 +1,17 @@
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
+
+import dotenv from "dotenv";
+
+dotenv.config();
+
+// create a ratelimiter that allows 100 requests in 60 seconds
+const rateLimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(20, "60 s"),
+});
+
+export default rateLimit;
+
+
+
